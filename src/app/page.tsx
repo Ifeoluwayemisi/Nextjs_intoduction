@@ -1,6 +1,21 @@
+"use client"
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function Home() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+    if (!isLoggedIn != true) {
+      router.push("/target_login")
+    }
+  }, 
+  [router]
+);
+
   return (
     <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
       <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
@@ -49,6 +64,14 @@ export default function Home() {
           >
             Read our docs
           </a>
+          <button
+            onClick={() => {
+              window.location.href = "/target_login";
+            }}
+            className="px-4 py-2 rounded-3xl bg-cyan-400 text-pink-300 hover:bg-pink-900"
+          >
+            Login
+          </button>
         </div>
       </main>
       <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
