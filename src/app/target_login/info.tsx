@@ -20,11 +20,13 @@ export default function LoginPage() {
 
     if (savedUser.email === email && savedUser.password === password) {
       localStorage.setItem("isLoggedIn", "true");
-      alert(`Welcome back ${savedUser.firstName || "User"}! ✅`);
+      alert(`Welcome back ${savedUser.firstName || "User"}!`);
       window.location.href = "/";
     } else {
-      setError("Invalid login info ❌");
+      setError("Invalid login info");
     }
+    console.log("Saved user from localStorage:", savedUser);
+
   };
 
   return (

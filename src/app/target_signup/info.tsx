@@ -44,11 +44,12 @@ export default function Info() {
     window.location.href = "/target_login";
     
     localStorage.setItem(
-      "info",
+      "user",
       JSON.stringify({
         FirstName,
         LastName,
         email,
+        password,
         age,
       })
     );
